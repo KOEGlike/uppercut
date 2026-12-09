@@ -1,52 +1,672 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Uppercut Robotics</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uppercut Robotics | RoboTEC 2027 Combat Team</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            carbon: '#111113',
+            graphite: '#18181b',
+            steel: '#27272a',
+            silver: '#a1a1aa',
+          },
+          backgroundImage: {
+            'grid-pattern':
+              'linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle radial vignette over technical grid */
+    .tech-grid {
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
 </head>
-<style>
-    body {
-    margin: 0; /* Removes default white spacing around the page edges */
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; /* Ensures the page fills the full screen height */
-  }
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-white selection:text-black flex flex-col min-h-screen overflow-x-hidden">
 
-  main {
-    flex: 1; /* Pushes the footer to the bottom even on short pages */
-    padding: 20px;
-  }
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Emblem & Wordmark -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-white text-black flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.2)] group-hover:scale-105 transition-transform">
+          <!-- Custom Geometric Uppercut Chassis Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17L10 7L14 13L20 5" />
+            <path d="M15 5H20V10" />
+            <line x1="4" y1="20" x2="20" y2="20" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold tracking-tight text-white text-base sm:text-lg leading-none">
+            UPPERCUT
+          </span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase mt-0.5">
+            ROBOTICS
+          </span>
+        </div>
+      </a>
 
-  footer {
-    background-color: black;
-    color: white; /* Makes text readable against the black background */
-    padding: 100px;
-    text-align: left;
-    display: flex;
-    margin-top: 60px;
-  }
-</style>
-<body>
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+        <a href="#telemetry" class="hover:text-white transition-colors">Specifications</a>
+        <a href="#open-source" class="hover:text-white transition-colors">Repository</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
 
-    <h1>Uppercut Robotics</h1>
-    <br>
-    RoboTec robotics team
-    <br>
-    <p>
-        The UpperCut Robotics team is a team participating in the 2027 edition of the RoboTEC challenge, and are participating in the 500g combat robot track. The team is made up by students from Colegiul Național "Székely Mikó", from Sfăntu Gheorghe in Covasna county, Romania.
-    </p>
-    <a href="https://github.com/koeglike/uppercut">GitHub</a>
-    <br>
+      <!-- Primary GitHub CTA -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://github.com/koeglike/uppercut"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-white text-zinc-100 hover:text-black border border-zinc-700 hover:border-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="overview" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-zinc-900 overflow-hidden">
+      <!-- Background Engineering Grid -->
+      <div class="absolute inset-0 bg-grid-pattern tech-grid pointer-events-none"></div>
+      <!-- Ambient Top Spotlight -->
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[650px] h-[300px] bg-white/[0.06] blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Column: Core Identity & Description -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-mono text-zinc-300">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse-slow"></span>
+              <span>ROBOTEC 2027 // 500G COMBAT TRACK</span>
+            </div>
+
+            <!-- Main Headline -->
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.03]">
+                Uppercut
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-zinc-600">
+                  Robotics
+                </span>
+              </h1>
+              <p class="font-mono text-sm sm:text-base uppercase tracking-widest text-zinc-400">
+                RoboTec Robotics Team &bull; Sfântu Gheorghe, RO
+              </p>
+            </div>
+
+            <!-- Team Mission Paragraph (Preserving exact details) -->
+            <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl border-l-2 border-zinc-700 pl-5">
+              The <strong class="text-white font-semibold">UpperCut Robotics</strong> team is a team participating in the <strong class="text-white font-semibold">2027 edition of the RoboTEC challenge</strong>, and are participating in the <strong class="text-white font-semibold">500g combat robot track</strong>. The team is made up by students from <strong class="text-white font-semibold">Colegiul Național "Székely Mikó"</strong>, from Sfântu Gheorghe in Covasna county, Romania.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="https://github.com/koeglike/uppercut"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-black hover:bg-zinc-200 font-bold text-sm transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.18)]"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>Explore GitHub</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white border border-zinc-800 hover:border-zinc-600 font-semibold text-sm transition-all duration-200"
+              >
+                <span>Contact Team</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Monochrome Chassis Wireframe Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl bg-carbon border border-zinc-800/90 p-5 sm:p-6 shadow-2xl">
+              <!-- Top HUD Bar -->
+              <div class="flex items-center justify-between border-b border-zinc-800/80 pb-3.5 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                  <span class="ml-2 font-mono text-xs text-zinc-400">CHASSIS_SIM // 500G</span>
+                </div>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300">
+                  ACTIVE
+                </span>
+              </div>
+
+              <!-- Interactive Wireframe Canvas Container -->
+              <div class="relative w-full aspect-[4/3] rounded-xl bg-obsidian border border-zinc-800/70 overflow-hidden flex items-center justify-center">
+                <canvas id="botCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px] text-zinc-500">
+                  <span>DRAG TO ROTATE MODEL</span>
+                  <span>MASS LIMIT: 500.0g</span>
+                </div>
+              </div>
+
+              <!-- Bottom Telemetry Strip -->
+              <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-zinc-800/80 font-mono text-xs">
+                <div>
+                  <div class="text-[10px] text-zinc-500 uppercase">Division</div>
+                  <div class="text-white font-semibold mt-0.5">500g Combat</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-zinc-500 uppercase">Event</div>
+                  <div class="text-white font-semibold mt-0.5">RoboTEC '27</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-zinc-500 uppercase">Region</div>
+                  <div class="text-white font-semibold mt-0.5">Covasna, RO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specifications & Identity Grid -->
+    <section id="telemetry" class="py-20 bg-carbon/50 border-b border-zinc-900">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400 mb-2">
+              // TEAM DOSSIER & PARAMETERS
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Engineering Profile
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-zinc-500">
+            45.8667° N, 25.7875° E &mdash; SFÂNTU GHEORGHE
+          </p>
+        </div>
+
+        <!-- 4-Card Monochrome Spec Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1: Competition -->
+          <div class="group rounded-2xl bg-graphite/70 hover:bg-graphite border border-zinc-800 hover:border-zinc-600 p-6 transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white mb-5 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <p class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Challenge</p>
+              <h3 class="text-xl font-bold text-white mt-1">RoboTEC 2027</h3>
+            </div>
+            <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+              Competing in the 2027 edition of the RoboTEC robotics engineering challenge.
+            </p>
+          </div>
+
+          <!-- Card 2: Weight Class -->
+          <div class="group rounded-2xl bg-graphite/70 hover:bg-graphite border border-zinc-800 hover:border-zinc-600 p-6 transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white mb-5 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+                </svg>
+              </div>
+              <p class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Category</p>
+              <h3 class="text-xl font-bold text-white mt-1">500g Combat</h3>
+            </div>
+            <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+              Precision-engineered high-impact combat robot built strictly within the 500-gram track.
+            </p>
+          </div>
+
+          <!-- Card 3: Institution -->
+          <div class="group rounded-2xl bg-graphite/70 hover:bg-graphite border border-zinc-800 hover:border-zinc-600 p-6 transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white mb-5 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <p class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Institution</p>
+              <h3 class="text-xl font-bold text-white mt-1">"Székely Mikó"</h3>
+            </div>
+            <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+              Student engineering collective from Colegiul Național "Székely Mikó".
+            </p>
+          </div>
+
+          <!-- Card 4: Location -->
+          <div class="group rounded-2xl bg-graphite/70 hover:bg-graphite border border-zinc-800 hover:border-zinc-600 p-6 transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white mb-5 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <p class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Headquarters</p>
+              <h3 class="text-xl font-bold text-white mt-1">Sfântu Gheorghe</h3>
+            </div>
+            <p class="text-sm text-zinc-400 mt-4 leading-relaxed">
+              Based in Covasna county, Romania &mdash; designing, machining, and testing locally.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & Repository Banner -->
+    <section id="open-source" class="py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl bg-gradient-to-br from-zinc-900 via-carbon to-obsidian border border-zinc-800 p-8 sm:p-12 overflow-hidden">
+          <!-- Decorative Corner Accent -->
+          <div class="absolute top-0 right-0 w-64 h-64 bg-white/[0.03] rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-4 max-w-2xl">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 bg-obsidian px-3 py-1 rounded-md border border-zinc-800">
+                <span>OPEN SOURCE &amp; CAD</span>
+                <span class="text-zinc-600">/</span>
+                <span class="text-white">koeglike/uppercut</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Follow Our Build on GitHub
+              </h2>
+              <p class="text-zinc-400 text-base leading-relaxed">
+                Inspect our codebase, firmware, schematics, and design iterations for the 500g RoboTEC 2027 combat platform directly in our official repository.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
+              <a
+                href="https://github.com/koeglike/uppercut"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-white text-black hover:bg-zinc-200 font-bold text-sm transition-all duration-200 shadow-[0_0_25px_rgba(255,255,255,0.15)]"
+              >
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>github.com/koeglike/uppercut</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sleek Monochrome Footer (Preserving all original contact details) -->
+  <footer id="contact" class="bg-black border-t border-zinc-800/90 text-zinc-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-900">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-white text-black flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17L10 7L14 13L20 5" />
+                <path d="M15 5H20V10" />
+                <line x1="4" y1="20" x2="20" y2="20" />
+              </svg>
+            </div>
+            <span class="font-extrabold tracking-tight text-white text-lg">
+              Uppercut Robotics
+            </span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed max-w-sm">
+            RoboTec robotics team competing in the 500g combat robot track at the 2027 RoboTEC challenge.
+          </p>
+        </div>
+
+        <!-- Contact & Affiliation Column -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+            Contact &amp; Affiliation
+          </h3>
+          <address class="not-italic space-y-2.5 text-sm">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <a
+                href="mailto:contact@uppercut.engineering"
+                class="text-white hover:text-zinc-300 underline decoration-zinc-700 hover:decoration-white underline-offset-4 transition-colors font-medium"
+              >
+                contact@uppercut.engineering
+              </a>
+            </div>
+
+            <div class="flex items-start gap-2.5 text-zinc-300">
+              <svg class="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+              </svg>
+              <span>Colegiul Național "Székely Mikó"</span>
+            </div>
+
+            <div class="flex items-start gap-2.5 text-zinc-400">
+              <svg class="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Sfântu Gheorghe, Covasna, Romania</span>
+            </div>
+          </address>
+        </div>
+
+        <!-- Quick Actions Column -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+            Resources
+          </h3>
+          <div class="flex flex-col space-y-2.5 text-sm">
+            <a
+              href="https://github.com/koeglike/uppercut"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
+            >
+              <span>GitHub Repository</span>
+              <span class="text-xs text-zinc-500">&#8599;</span>
+            </a>
+            <button
+              id="copyEmailBtn"
+              type="button"
+              class="inline-flex items-center gap-2 text-left text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            >
+              <span id="copyEmailLabel">Copy Email Address</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <p>&copy; 2027 Uppercut Robotics. All rights reserved.</p>
+        <p>DESIGNED IN MONOCHROME // 500G COMBAT DIVISION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Wireframe & Utility Script -->
+  <script>
+    // 1. Copy Email Helper (using execCommand for reliable iframe compatibility)
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyLabel = document.getElementById('copyEmailLabel');
+
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'contact@uppercut.engineering';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyLabel.textContent = 'Copied: contact@uppercut.engineering';
+          copyLabel.classList.add('text-white');
+          setTimeout(() => {
+            copyLabel.textContent = 'Copy Email Address';
+            copyLabel.classList.remove('text-white');
+          }, 2500);
+        } catch (err) {
+          copyLabel.textContent = 'contact@uppercut.engineering';
+        }
+        document.body.removeChild(tempInput);
+      });
+    }
+
+    // 2. Interactive 3D Wireframe Combat-Bot Wedge Schematic on Canvas
+    const canvas = document.getElementById('botCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let rotY = 0.65;
+    let rotX = 0.35;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let weaponAngle = 0;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // 3D vertices representing a sleek 500g combat wedge + vertical spinner weapon
+    const chassisVertices = [
+      // Rear top corners
+      [-1.3, -0.35, -1.2], // 0: rear-left-top
+      [ 1.3, -0.35, -1.2], // 1: rear-right-top
+      // Rear bottom corners
+      [-1.3,  0.35, -1.2], // 2: rear-left-bottom
+      [ 1.3,  0.35, -1.2], // 3: rear-right-bottom
+      // Front wedge edge (low profile)
+      [-1.15, 0.35,  1.35], // 4: front-left-bottom
+      [ 1.15, 0.35,  1.35], // 5: front-right-bottom
+      [-1.15, 0.12,  1.35], // 6: front-left-lip
+      [ 1.15, 0.12,  1.35], // 7: front-right-lip
+      // Weapon forks
+      [-0.32, -0.1,  0.4],  // 8: fork-left-back
+      [ 0.32, -0.1,  0.4],  // 9: fork-right-back
+      [-0.32,  0.22, 1.48], // 10: fork-left-tip
+      [ 0.32,  0.22, 1.48], // 11: fork-right-tip
+    ];
+
+    const chassisEdges = [
+      [0, 1], [1, 3], [3, 2], [2, 0], // Rear plate
+      [2, 4], [3, 5], [4, 5],         // Bottom base
+      [0, 6], [1, 7], [6, 7],         // Sloped top armor
+      [4, 6], [5, 7],                 // Front wedge lip
+      [8, 10], [9, 11], [8, 9],       // Weapon support rails
+    ];
+
+    function project([x, y, z]) {
+      // Rotate Y
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = z * cosY + x * sinY;
+
+      // Rotate X
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = z1 * cosX + y * sinX;
+
+      const fov = 4.2;
+      const scale = (Math.min(width, height) * 0.42) * (fov / (fov + z2));
+      return [width / 2 + x1 * scale, height / 2 + y2 * scale, z2];
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle crosshair & calibration rings
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, Math.min(width, height) * 0.36, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(width / 2 - 14, height / 2);
+      ctx.lineTo(width / 2 + 14, height / 2);
+      ctx.moveTo(width / 2, height / 2 - 14);
+      ctx.lineTo(width / 2, height / 2 + 14);
+      ctx.stroke();
+
+      // Project chassis
+      const projected = chassisVertices.map(project);
+
+      // Draw chassis edges
+      chassisEdges.forEach(([a, b]) => {
+        const p1 = projected[a];
+        const p2 = projected[b];
+        const avgZ = (p1[2] + p2[2]) / 2;
+        const alpha = Math.max(0.25, Math.min(0.95, 0.72 - avgZ * 0.2));
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.stroke();
+      });
+
+      // Draw vertices nodes
+      projected.forEach((p) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Draw spinning vertical "Uppercut" drum/bar between forks
+      const barRadius = 0.48;
+      const barPoints = [];
+      for (let i = 0; i < 4; i++) {
+        const a = weaponAngle + (i * Math.PI) / 2;
+        const wy = 0.05 + Math.sin(a) * barRadius;
+        const wz = 1.05 + Math.cos(a) * barRadius;
+        barPoints.push(project([0, wy, wz]));
+      }
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(barPoints[0][0], barPoints[0][1]);
+      ctx.lineTo(barPoints[2][0], barPoints[2][1]);
+      ctx.moveTo(barPoints[1][0], barPoints[1][1]);
+      ctx.lineTo(barPoints[3][0], barPoints[3][1]);
+      ctx.stroke();
+
+      // Auto-rotate gently when not dragged
+      if (!isDragging) {
+        rotY += 0.006;
+      }
+      weaponAngle += 0.14;
+
+      requestAnimationFrame(draw);
+    }
+
+    // Pointer & Touch Events for interactive rotation
+    canvas.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      rotY += dx * 0.01;
+      rotX = Math.max(-0.8, Math.min(0.9, rotX + dy * 0.01));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - lastX;
+      const dy = e.touches[0].clientY - lastY;
+      rotY += dx * 0.012;
+      rotX = Math.max(-0.8, Math.min(0.9, rotX + dy * 0.012));
+      lastX = e.touches[0].clientX;
+      lastY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      resizeCanvas();
+      draw();
+    };
+  </script>
 </body>
-<footer>
-    <i>
-        Contact: <a href="mailto:contact@uppercut.engineering" style="color: #dddddd;">contact@uppercut.engineering</a>
-        <br>
-        Colegiul Național "Székely Mikó"
-        <br>
-        Sfăntu Gheorghe, Covasna, Romania
-    </i>
-</footer>
 </html>
