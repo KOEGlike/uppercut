@@ -4,33 +4,38 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-# Change stm32c031c6 to your chip name, if necessary.
-embassy-stm32 = { version = "0.6.0", features = [
-  "defmt",
-  "time-driver-any",
-  "stm32c031c6",
-  "memory-x",
-  "unstable-pac",
-] }
-embassy-executor = { version = "0.10.0", features = [
-  "platform-cortex-m",
-  "executor-thread",
-  "executor-interrupt",
-  "defmt",
-] }
-embassy-time = { version = "0.5.2", features = [
-  "defmt",
-  "defmt-timestamp-uptime",
-  "tick-hz-32_768",
-] }
+embassy-embedded-hal = { version = "0.6.0", features = ["defmt"] }
+embassy-sync = { version = "0.9.0", features = ["defmt"] }
+embassy-executor = { version = "0.10.0", features = ["defmt"] }
+embassy-time = { version = "0.5.2", features = ["defmt", "defmt-timestamp-uptime"] }
+embassy-rp = { version = "0.10.0", features = ["rp235xa", "defmt", "unstable-pac", "time-driver", "critical-section-impl", "binary-info", "executor-thread", "executor-interrupt"] }
+embassy-usb = { version = "0.7.0", features = ["defmt"] }
+embassy-usb-driver = { version = "0.3.0" }
+embassy-futures = { version = "0.1.2" }
+embassy-usb-logger = { version = "0.6.0" }
 
-defmt = "1.2.0"
+defmt = "1.0.1"
 defmt-rtt = "1.0.0"
 
-cortex-m = { version = "0.7.6", features = ["critical-section-single-core"] }
+# for assign resources example
+assign-resources = "0.5.0"
+
+# for TB6612FNG example
+tb6612fng = "1.0.0"
+
+#cortex-m = { version = "0.7.6", features = ["critical-section-single-core"] }
+cortex-m = { version = "0.7" }
 cortex-m-rt = "0.7.0"
-panic-probe = { version = "1.0.0", features = ["print-defmt"] }
-portable-atomic = { version = "1.13", features = ["critical-section"] }
+critical-section = "1.1"
+panic-probe = { version = "1", features = ["print-defmt"] }
+heapless = "0.9"
+
+embedded-hal-async = "1.0"
+embedded-hal-bus = { version = "0.3", features = ["async"] }
+embedded-io-async = { version = "0.7.0", features = ["defmt"] }
+static_cell = "2"
+portable-atomic = { version = "1.5", features = ["critical-section"] }
+log = "0.4"
 
 [profile.release]
 debug = 2
@@ -38,5 +43,5 @@ opt-level = "s"
 
 [package.metadata.embassy]
 build = [
-  { target = "thumbv6m-none-eabi", artifact-dir = "out/examples/stm32c0" },
+  { target = "thumbv8m.main-none-eabihf" }
 ]

@@ -1,9 +1,8 @@
 [target.'cfg(all(target_arch = "arm", target_os = "none"))']
-# replace STM32G071C8Rx with your chip as listed in `probe-rs chip list`
-runner = "probe-rs run --speed 100 --chip STM32c031c6tx"
+runner = "probe-rs run --chip RP235x"
 
 [build]
-target = "thumbv6m-none-eabi"
+target = "thumbv8m.main-none-eabihf" # Cortex-M33 with FPU (RP2350)
 
 [env]
 DEFMT_LOG = "trace"
