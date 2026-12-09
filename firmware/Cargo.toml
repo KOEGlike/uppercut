@@ -5,9 +5,24 @@ edition = "2024"
 
 [dependencies]
 # Change stm32c031c6 to your chip name, if necessary.
-embassy-stm32 = { version = "0.6.0", features = [ "defmt", "time-driver-any", "stm32c031c6", "memory-x", "unstable-pac",]  }
-embassy-executor = { version = "0.10.0", features = ["platform-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
-embassy-time = { version = "0.5.2",  features = ["defmt", "defmt-timestamp-uptime", "tick-hz-32_768"] }
+embassy-stm32 = { version = "0.6.0", features = [
+  "defmt",
+  "time-driver-any",
+  "stm32c031c6",
+  "memory-x",
+  "unstable-pac",
+] }
+embassy-executor = { version = "0.10.0", features = [
+  "platform-cortex-m",
+  "executor-thread",
+  "executor-interrupt",
+  "defmt",
+] }
+embassy-time = { version = "0.5.2", features = [
+  "defmt",
+  "defmt-timestamp-uptime",
+  "tick-hz-32_768",
+] }
 
 defmt = "1.2.0"
 defmt-rtt = "1.0.0"
@@ -23,5 +38,5 @@ opt-level = "s"
 
 [package.metadata.embassy]
 build = [
-  { target = "thumbv6m-none-eabi", artifact-dir = "out/examples/stm32c0" }
+  { target = "thumbv6m-none-eabi", artifact-dir = "out/examples/stm32c0" },
 ]
