@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uppercut Robotics</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -38,11 +36,11 @@
   </script>
   <style>
     /* Subtle radial vignette over technical grid */
-    .tech-grid {
+    /* .tech-grid {
       background-size: 40px 40px;
       mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
       -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
-    }
+    } */
 
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
@@ -354,8 +352,8 @@
 
   <!-- Sleek Monochrome Footer (Preserving all original contact details) -->
   <footer id="contact" class="bg-black border-t border-zinc-800/90 text-zinc-300">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-900">
+    <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:justify-between gap-10 pb-12 border-b border-zinc-900">
         
         <!-- Brand Column -->
         <!-- <div class="md:col-span-5 space-y-4">
@@ -412,7 +410,7 @@
         </div>
 
         <!-- Quick Actions Column -->
-        <div class="md:col-span-3 space-y-3 align-left">
+        <div class="md:col-span-3 space-y-3 justify-items-end">
           <h3 class="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
             Resources
           </h3>
